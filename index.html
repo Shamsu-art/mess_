@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHA'Z MESS - Smart Calculation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #0f172a;
+            --accent: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); margin: 0; padding: 12px; color: var(--text); }
+        .app-container { max-width: 480px; margin: auto; }
+        
+        /* Navy Blue Headline Banner */
+        .main-banner {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+        }
+        .banner-text h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            line-height: 1.1;
+        }
+        .banner-text span {
+            display: block;
+            color: #93c5fd;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 3px;
+            letter-spacing: 0.4px;
+        }
+        .help-round-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #1e3a8a;
+            border: none;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        /* Center 2-Second Welcome Card */
+        .welcome-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(2px);
+        }
+        .welcome-overlay.show { opacity: 1; }
+        .welcome-card {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #ffffff;
+            padding: 26px 32px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.45);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            transform: scale(0.9);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .welcome-overlay.show .welcome-card { transform: scale(1); }
+        .welcome-card .w-top {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #93c5fd;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .welcome-card .w-main {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .card { background: var(--card); border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 14px; }
+        
+        /* Tabs with Edit Option */
+        .tabs { display: flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 14px; gap: 4px; }
+        .tab { flex: 1; text-align: center; padding: 10px 6px; font-weight: 700; font-size: 14px; border-radius: 8px; cursor: pointer; color: var(--muted); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3); }
+        .edit-tab-icon {
+            font-size: 12px;
+            background: rgba(255,255,255,0.25);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: inherit;
+        }
+
+        /* Form Inputs */
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .req { color: var(--danger); }
+        input, select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text); background: #fff; outline: none; }
+        input:focus, select:focus { border-color: var(--accent); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* Member List with Auto-Correct Sl No */
+        .list-header { display: grid; grid-template-columns: 28px 2.1fr 0.85fr 1.15fr 30px; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px 6px; text-transform: uppercase; }
+        .member-row { display: grid; grid-template-columns: 28px 2.1fr 0.85fr 1.15fr 30px; gap: 5px; margin-bottom: 8px; align-items: center; }
+        .sl-no { text-align: center; font-size: 12px; font-weight: 800; color: var(--primary); background: #eff6ff; border-radius: 6px; padding: 8px 2px; border: 1px solid #bfdbfe; }
+        .member-row input { padding: 8px 5px; font-size: 13px; text-align: center; }
+        .member-row input.m-name { text-align: left; padding-left: 8px; }
+        .btn-del { background: #fee2e2; color: var(--danger); border: none; border-radius: 8px; height: 35px; font-weight: bold; cursor: pointer; font-size: 13px; }
+
+        /* Buttons */
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-add { background: #eff6ff; color: var(--primary); border: 1.5px dashed #93c5fd; margin-bottom: 12px; }
+        .btn-calc { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; font-size: 15px; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3); }
+        .btn-clear { background: #f8fafc; color: var(--muted); border: 1px solid var(--border); margin-top: 8px; font-size: 13px; padding: 9px; }
+
+        /* Professional Statement Report */
+        #report-wrapper { display: none; margin-top: 16px; }
+        #report-box { background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+        
+        .rep-banner { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff; padding: 18px 16px; text-align: center; }
+        .rep-banner h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+        .rep-banner .rep-sub { display: inline-block; margin-top: 6px; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
+
+        .rep-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; background: #e0e7ff; border-bottom: 2px solid #c7d2fe; }
+        .stat-box { background: #ffffff; padding: 10px 12px; border-radius: 8px; border-left: 4px solid #1e3a8a; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        .stat-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; }
+        .stat-val { font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { background: #1e293b; color: #ffffff; padding: 10px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; text-align: right; }
+        th:first-child { text-align: left; padding-left: 14px; }
+        th:last-child { padding-right: 14px; }
+        
+        td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e293b; }
+        td:first-child { text-align: left; padding-left: 14px; font-weight: 700; }
+        td:last-child { padding-right: 14px; }
+        
+        tbody tr:nth-child(even) { background: #f0f5ff; }
+        tbody tr:nth-child(odd) { background: #ffffff; }
+
+        tfoot td { background: #e2e8f0; font-weight: 800; color: #0f172a; border-top: 2px solid #94a3b8; border-bottom: none; font-size: 13px; }
+
+        .rep-footer-strip {
+            height: 12px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            width: 100%;
+        }
+
+        .bal-pay { color: #dc2626; font-weight: 800; }
+        .bal-get { color: #16a34a; font-weight: 800; }
+        .bal-zero { color: #64748b; font-weight: 700; }
+
+        .btn-share { background: #059669; color: #fff; margin-top: 12px; font-size: 15px; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3); }
+
+        /* Personal Designer Label */
+        .designer-credit { text-align: center; margin-top: 18px; padding: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+        .designer-credit span { color: var(--primary); font-weight: 800; }
+
+        /* Modals */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); z-index: 1000; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+        .modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); animation: popIn 0.2s ease-out; }
+        @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-box h3 { margin: 0 0 8px; font-size: 17px; color: var(--primary-dark); }
+        .modal-box p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+        .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-jpg { background: #ea580c; color: #fff; }
+        .btn-pdf { background: #dc2626; color: #fff; }
+        .btn-cancel { background: #e2e8f0; color: var(--text); margin-top: 10px; }
+
+        /* Custom Alert & Help Modal */
+        .custom-alert-box {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #ffffff;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: popIn 0.2s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .custom-alert-box h4 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #93c5fd;
+            text-transform: uppercase;
+        }
+        .custom-alert-box p {
+            margin: 0 0 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #f8fafc;
+            font-weight: 500;
+        }
+        .lang-switch {
+            display: flex;
+            background: rgba(255,255,255,0.12);
+            border-radius: 8px;
+            padding: 3px;
+            margin-bottom: 12px;
+        }
+        .lang-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .help-steps {
+            text-align: left;
+            font-size: 13px;
+            color: #e2e8f0;
+            margin: 0 0 14px;
+            padding-left: 18px;
+            line-height: 1.6;
+        }
+        .backup-section {
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .backup-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #93c5fd;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .backup-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .btn-bk {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-rs {
+            background: #8b5cf6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-alert-ok {
+            background: #ffffff;
+            color: #0f172a;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-wa-help {
+            display: block;
+            background: #25D366;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+        .modal-input {
+            width: 100%;
+            padding: 11px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 14px;
+            font-size: 15px;
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .user-badge {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 2-Second Center Welcome Overlay -->
+<div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-card">
+        <div class="w-top">Welcome</div>
+        <div class="w-main">Sha'z Smart Calculation</div>
+    </div>
+</div>
+
+<div class="app-container">
+    <!-- Navy Blue Headline Banner -->
+    <div class="main-banner">
+        <div class="banner-text">
+            <h1>SHA'Z MESS</h1>
+            <span>Smart Calculation</span>
+        </div>
+        <button class="help-round-btn" onclick="openHelpModal()" title="Help & Support">?</button>
+    </div>
+
+    <div class="card">
+        <div class="tabs">
+            <div class="tab active" id="tab-mess" onclick="switchTab('mess')">Mess</div>
+            <div class="tab" id="tab-water" onclick="switchTab('water')">
+                <span id="secondTabLabel">Water</span>
+                <span class="edit-tab-icon" onclick="openRenameModal(event)" title="Rename Tab">✎</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Group / Room Name</label>
+            <input type="text" id="groupName" placeholder="Enter Room or Group Name" oninput="saveGroupName()">
+        </div>
+
+        <div class="row-2">
+            <div class="form-group">
+                <label>Select Month <span class="req">*</span></label>
+                <select id="monthSelect" onchange="onMonthChange()"></select>
+            </div>
+            <div class="form-group">
+                <label>Total Amount <span class="req">*</span></label>
+                <input type="number" id="totalAmount" step="0.01" placeholder="0.00">
+            </div>
+        </div>
+
+        <div class="list-header">
+            <div style="text-align:center;">#</div>
+            <div>Name</div>
+            <div style="text-align:center;">Days</div>
+            <div style="text-align:center;">Paid</div>
+            <div></div>
+        </div>
+        <div id="members-list"></div>
+
+        <button class="btn btn-add" onclick="addMemberRow()">+ Add Member</button>
+        <button class="btn btn-calc" onclick="calculate()">Calculate Statement</button>
+        <button class="btn btn-clear" onclick="clearAmounts()">Reset Paid & Total</button>
+    </div>
+
+    <div id="report-wrapper">
+        <div id="report-box">
+            <div class="rep-banner">
+                <h2 id="rep-group">ROOM MESS ACCOUNT</h2>
+                <div class="rep-sub" id="rep-cat-month">MESS • DECEMBER 2026</div>
+            </div>
+            <div class="rep-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total Amount</div>
+                    <div class="stat-val" id="rep-total">0.00</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Per Day Rate</div>
+                    <div class="stat-val" id="rep-rate">0.00</div>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Share</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="rep-body"></tbody>
+                <tfoot>
+                    <tr>
+                        <td>TOTAL</td>
+                        <td id="foot-share">0.00</td>
+                        <td id="foot-paid">0.00</td>
+                        <td id="foot-bal">0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="rep-footer-strip"></div>
+        </div>
+
+        <button class="btn btn-share" onclick="openShareModal()">Share / Export Report</button>
+    </div>
+
+    <div class="designer-credit">
+        Designed by <span>Shamsudheen Mundrot</span>
+    </div>
+</div>
+
+<!-- One-Time User Name Setup Modal -->
+<div class="modal-overlay" id="nameSetupModal">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4>Welcome to Sha'z Mess</h4>
+        <p style="font-size:13px; margin-bottom:12px;">Enter your name once to personalize your app and cloud backups.</p>
+        <input type="text" id="setupUserNameInput" class="modal-input" placeholder="Enter Your Name">
+        <button class="btn-alert-ok" onclick="saveInitialUserName()">Continue</button>
+    </div>
+</div>
+
+<!-- PIN Modal for Cloud Backup / Restore -->
+<div class="modal-overlay" id="pinModal" onclick="closePinModal(event)">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4 id="pinModalTitle">Cloud Backup</h4>
+        <div class="user-badge" id="pinUserDisplay">User: -</div>
+        <p id="pinModalDesc" style="font-size:13px; margin-bottom:12px;">Enter any simple PIN (1 or more digits/letters) to lock your backup.</p>
+        <input type="text" id="pinInput" class="modal-input" placeholder="Enter PIN (e.g. 1 or 12)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn-alert-ok" style="background:#94a3b8; color:#fff;" onclick="closePinModal()">Cancel</button>
+            <button class="btn-alert-ok" id="pinConfirmBtn" onclick="executeCloudAction()">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Share / Export Modal -->
+<div class="modal-overlay" id="shareModal" onclick="closeShareModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <h3>Share Statement</h3>
+        <p>Direct share to WhatsApp or save file</p>
+        <div class="modal-btns">
+            <button class="btn btn-jpg" onclick="exportJPG()">Share JPG</button>
+            <button class="btn btn-pdf" onclick="exportPDF()">Share PDF</button>
+        </div>
+        <button class="btn btn-cancel" onclick="closeShareModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- Rename Second Tab Modal -->
+<div class="modal-overlay" id="renameModal" onclick="closeRenameModal(event)">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4>Rename Category</h4>
+        <p style="font-size:13px; margin-bottom:12px;">Enter a custom name for the second tab (e.g. Water, Gas, WiFi, Rent):</p>
+        <input type="text" id="renameInput" class="modal-input" placeholder="Enter Category Name">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn-alert-ok" style="background:#94a3b8; color:#fff;" onclick="closeRenameModal()">Cancel</button>
+            <button class="btn-alert-ok" onclick="saveTabRename()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Help & Support Modal (English / Malayalam + Cloud Backup) -->
+<div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4>Help & Support</h4>
+        
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-lang-en" onclick="setHelpLang('en')">English</button>
+            <button class="lang-btn" id="btn-lang-ml" onclick="setHelpLang('ml')">മലയാളം</button>
+        </div>
+
+        <ul class="help-steps" id="help-en">
+            <li>Select <b>Mess</b> or rename the second tab (<b>Water ✎</b>) as needed.</li>
+            <li>Choose the <b>Month</b> and enter the <b>Total Amount</b>.</li>
+            <li>Enter member names, days stayed, and paid amounts (names auto-save on your device).</li>
+            <li><b>Important:</b> Calculate at the end of the month (or close the account up to that specific date for everyone together) for 100% accurate results.</li>
+        </ul>
+
+        <ul class="help-steps" id="help-ml" style="display:none;">
+            <li><b>Mess</b> അല്ലെങ്കിൽ രണ്ടാമത്തെ ടാബ് (<b>Water ✎</b>) ആവശ്യാനുസരണം പേര് മാറ്റി തിരഞ്ഞെടുക്കുക.</li>
+            <li><b>മാസം (Month)</b> തിരഞ്ഞെടുത്ത ശേഷം ആകെ ചെലവായ <b>Total Amount</b> നൽകുക.</li>
+            <li>ഓരോരുത്തരുടെയും പേര്, നിന്ന ദിവസങ്ങൾ, വാങ്ങിയ തുക (Paid) എന്നിവ നൽകുക (പേരുകൾ ഫോണിൽ തനിയെ സേവ് ആകും).</li>
+            <li><b>പ്രത്യേകം ശ്രദ്ധിക്കുക:</b> കൃത്യമായ കണക്ക് ലഭിക്കാൻ മാസാവസാനമോ, അല്ലെങ്കിൽ ആ പ്രത്യേക തീയതി വരെ എല്ലാവരുടെയും കണക്ക് ഒരുമിച്ച് ക്ലോസ് ചെയ്തോ കണക്ക് കൂട്ടുക.</li>
+        </ul>
+
+        <div class="backup-section">
+            <div class="backup-title" id="bkUserTitle">Cloud Backup & Restore</div>
+            <div class="backup-btns">
+                <button class="btn-bk" onclick="openPinModal('backup')">☁ Backup Data</button>
+                <button class="btn-rs" onclick="openPinModal('restore')">↻ Restore Data</button>
+            </div>
+        </div>
+
+        <a href="https://wa.me/971545429409?text=Mess%20Calculation" target="_blank" class="btn-wa-help">
+            WhatsApp Support
+        </a>
+        <button class="btn-alert-ok" onclick="closeHelpModal()">Close</button>
+    </div>
+</div>
+
+<!-- Custom Navy Blue Notification Modal -->
+<div class="modal-overlay" id="customAlertModal" onclick="closeCustomAlert()">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4 id="alertTitle">Notice</h4>
+        <p id="alertMessage"></p>
+        <button class="btn-alert-ok" onclick="closeCustomAlert()">OK</button>
+    </div>
+</div>
+
+<script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    let currentTab = 'mess';
+    let secondTabName = 'Water';
+    let pinActionMode = 'backup';
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    function showNotice(msg, title = "Attention") {
+        document.getElementById('alertTitle').innerText = title;
+        document.getElementById('alertMessage').innerText = msg;
+        document.getElementById('customAlertModal').style.display = 'flex';
+    }
+
+    function closeCustomAlert() {
+        document.getElementById('customAlertModal').style.display = 'none';
+    }
+
+    function openHelpModal() {
+        const uName = localStorage.getItem('shaz_app_username') || 'User';
+        document.getElementById('bkUserTitle').innerText = `Cloud Backup (${uName})`;
+        document.getElementById('helpModal').style.display = 'flex';
+    }
+
+    function closeHelpModal(e) {
+        if (!e || e.target.id === 'helpModal') {
+            document.getElementById('helpModal').style.display = 'none';
+        }
+    }
+
+    function setHelpLang(lang) {
+        document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-lang-ml').classList.toggle('active', lang === 'ml');
+        document.getElementById('help-en').style.display = lang === 'en' ? 'block' : 'none';
+        document.getElementById('help-ml').style.display = lang === 'ml' ? 'block' : 'none';
+    }
+
+    window.onload = function() {
+        const overlay = document.getElementById('welcomeOverlay');
+        setTimeout(() => overlay.classList.add('show'), 100);
+        setTimeout(() => {
+            overlay.classList.remove('show');
+            checkInitialUserName();
+        }, 2100);
+
+        initMonths();
+        const savedGroup = localStorage.getItem('shaz_mess_group');
+        if (savedGroup) document.getElementById('groupName').value = savedGroup;
+
+        const savedSecondTab = localStorage.getItem('shaz_second_tab_name');
+        if (savedSecondTab) {
+            secondTabName = savedSecondTab;
+            document.getElementById('secondTabLabel').innerText = secondTabName;
+        }
+
+        loadMembers();
+    };
+
+    function checkInitialUserName() {
+        const uName = localStorage.getItem('shaz_app_username');
+        if (!uName) {
+            document.getElementById('nameSetupModal').style.display = 'flex';
+        }
+    }
+
+    function saveInitialUserName() {
+        const val = document.getElementById('setupUserNameInput').value.trim();
+        if (!val) {
+            showNotice("Please enter your name to continue.", "Name Required");
+            return;
+        }
+        localStorage.setItem('shaz_app_username', val);
+        document.getElementById('nameSetupModal').style.display = 'none';
+    }
+
+    function openPinModal(mode) {
+        pinActionMode = mode;
+        const uName = localStorage.getItem('shaz_app_username');
+        if (!uName) {
+            closeHelpModal();
+            document.getElementById('nameSetupModal').style.display = 'flex';
+            return;
+        }
+        closeHelpModal();
+        document.getElementById('pinUserDisplay').innerText = `Account: ${uName}`;
+        document.getElementById('pinInput').value = '';
+        
+        if (mode === 'backup') {
+            document.getElementById('pinModalTitle').innerText = "Cloud Backup";
+            document.getElementById('pinModalDesc').innerText = "Enter any simple PIN (1 or 2 digits) to save your backup.";
+            document.getElementById('pinConfirmBtn').innerText = "Save Backup";
+        } else {
+            document.getElementById('pinModalTitle').innerText = "Restore Backup";
+            document.getElementById('pinModalDesc').innerText = `Welcome back ${uName}! Enter your PIN to restore data.`;
+            document.getElementById('pinConfirmBtn').innerText = "Restore";
+        }
+        document.getElementById('pinModal').style.display = 'flex';
+    }
+
+    function closePinModal(e) {
+        if (!e || e.target.id === 'pinModal') {
+            document.getElementById('pinModal').style.display = 'none';
+        }
+    }
+
+    async function executeCloudAction() {
+        const pin = document.getElementById('pinInput').value.trim();
+        const uName = localStorage.getItem('shaz_app_username');
+
+        if (!pin) {
+            showNotice("Please enter a PIN (1 or more digits).", "PIN Required");
+            return;
+        }
+
+        if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE" || !GOOGLE_SCRIPT_URL.startsWith("http")) {
+            closePinModal();
+            showNotice("Cloud Backup server URL is not configured yet in the code.", "Setup Required");
+            return;
+        }
+
+        const btn = document.getElementById('pinConfirmBtn');
+        const origText = btn.innerText;
+        btn.innerText = "Please wait...";
+        btn.disabled = true;
+
+        try {
+            if (pinActionMode === 'backup') {
+                const backupPayload = {
+                    groupName: localStorage.getItem('shaz_mess_group') || '',
+                    secondTabName: localStorage.getItem('shaz_second_tab_name') || 'Water',
+                    messMembers: JSON.parse(localStorage.getItem('shaz_members_mess') || '[]'),
+                    waterMembers: JSON.parse(localStorage.getItem('shaz_members_water') || '[]')
+                };
+
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'backup',
+                        userName: uName,
+                        pin: pin,
+                        backupData: backupPayload
+                    })
+                });
+                const result = await res.json();
+                closePinModal();
+                if (result.status === 'success') {
+                    showNotice("Your data has been backed up securely!", "Backup Complete");
+                } else {
+                    showNotice(result.message || "Backup failed.", "Error");
+                }
+            } else {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'restore',
+                        userName: uName,
+                        pin: pin
+                    })
+                });
+                const result = await res.json();
+                closePinModal();
+                if (result.status === 'success' && result.backupData) {
+                    const d = result.backupData;
+                    localStorage.setItem('shaz_mess_group', d.groupName || '');
+                    localStorage.setItem('shaz_second_tab_name', d.secondTabName || 'Water');
+                    localStorage.setItem('shaz_members_mess', JSON.stringify(d.messMembers || []));
+                    localStorage.setItem('shaz_members_water', JSON.stringify(d.waterMembers || []));
+
+                    document.getElementById('groupName').value = d.groupName || '';
+                    secondTabName = d.secondTabName || 'Water';
+                    document.getElementById('secondTabLabel').innerText = secondTabName;
+                    loadMembers();
+                    showNotice("Your saved names and group settings have been restored!", "Restore Successful");
+                } else {
+                    showNotice(result.message || "Could not restore data.", "Restore Failed");
+                }
+            }
+        } catch (err) {
+            closePinModal();
+            showNotice("Network error. Please check your internet connection.", "Connection Error");
+        } finally {
+            btn.innerText = origText;
+            btn.disabled = false;
+        }
+    }
+
+    function openRenameModal(e) {
+        e.stopPropagation();
+        document.getElementById('renameInput').value = secondTabName;
+        document.getElementById('renameModal').style.display = 'flex';
+    }
+
+    function closeRenameModal(e) {
+        if (!e || e.target.id === 'renameModal') {
+            document.getElementById('renameModal').style.display = 'none';
+        }
+    }
+
+    function saveTabRename() {
+        const newName = document.getElementById('renameInput').value.trim();
+        if (!newName) {
+            showNotice("Please enter a valid name.", "Name Required");
+            return;
+        }
+        secondTabName = newName;
+        document.getElementById('secondTabLabel').innerText = secondTabName;
+        localStorage.setItem('shaz_second_tab_name', secondTabName);
+        closeRenameModal();
+    }
+
+    function initMonths() {
+        const select = document.getElementById('monthSelect');
+        const now = new Date();
+        const curMonth = now.getMonth();
+        const curYear = now.getFullYear();
+
+        select.innerHTML = `<option value="">-- Select Month --</option>`;
+
+        for (let i = 0; i < 3; i++) {
+            let m = curMonth - i;
+            let y = curYear;
+            if (m < 0) {
+                m += 12;
+                y -= 1;
+            }
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const opt = document.createElement('option');
+            opt.value = `${monthNames[m]} ${y}|${daysInMonth}`;
+            opt.text = `${monthNames[m]} ${y}`;
+            select.appendChild(opt);
+        }
+    }
+
+    function getSelectedDays() {
+        const val = document.getElementById('monthSelect').value;
+        if (!val) return '';
+        return parseInt(val.split('|')[1]);
+    }
+
+    function onMonthChange() {
+        const days = getSelectedDays();
+        document.querySelectorAll('.m-days').forEach(input => {
+            input.value = days;
+        });
+    }
+
+    function saveGroupName() {
+        localStorage.setItem('shaz_mess_group', document.getElementById('groupName').value);
+    }
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.getElementById('tab-mess').classList.toggle('active', tab === 'mess');
+        document.getElementById('tab-water').classList.toggle('active', tab === 'water');
+        document.getElementById('report-wrapper').style.display = 'none';
+        document.getElementById('totalAmount').value = '';
+        loadMembers();
+    }
+
+    function loadMembers() {
+        const list = document.getElementById('members-list');
+        list.innerHTML = '';
+        const saved = JSON.parse(localStorage.getItem(`shaz_members_${currentTab}`));
+        const defDays = getSelectedDays();
+
+        if (saved && saved.length > 0) {
+            saved.forEach(name => addMemberRow(name, defDays, '', false));
+        } else {
+            addMemberRow('', defDays, '', false);
+            addMemberRow('', defDays, '', false);
+        }
+    }
+
+    function updateSerialNumbers() {
+        const slBadges = document.querySelectorAll('.sl-no');
+        slBadges.forEach((badge, index) => {
+            badge.innerText = index + 1;
+        });
+    }
+
+    function addMemberRow(name = '', days = null, paid = '', shouldSave = true) {
+        const defDays = days !== null ? days : getSelectedDays();
+        const div = document.createElement('div');
+        div.className = 'member-row';
+        div.innerHTML = `
+            <div class="sl-no">1</div>
+            <input type="text" class="m-name" placeholder="Member Name" value="${name}" oninput="autoSaveMembers()">
+            <input type="number" class="m-days" placeholder="Days" value="${defDays}">
+            <input type="number" class="m-paid" step="0.01" placeholder="0.00" value="${paid}">
+            <button class="btn-del" onclick="removeRow(this)">✕</button>
+        `;
+        document.getElementById('members-list').appendChild(div);
+        updateSerialNumbers();
+        if (shouldSave) autoSaveMembers();
+    }
+
+    function removeRow(btn) {
+        btn.parentElement.remove();
+        updateSerialNumbers();
+        autoSaveMembers();
+    }
+
+    function autoSaveMembers() {
+        const names = Array.from(document.querySelectorAll('.m-name'))
+            .map(input => input.value.trim())
+            .filter(name => name !== '');
+        localStorage.setItem(`shaz_members_${currentTab}`, JSON.stringify(names));
+    }
+
+    function clearAmounts() {
+        document.getElementById('totalAmount').value = '';
+        document.querySelectorAll('.m-paid').forEach(i => i.value = '');
+        document.getElementById('report-wrapper').style.display = 'none';
+    }
+
+    function calculate() {
+        const monthVal = document.getElementById('monthSelect').value;
+        if (!monthVal) {
+            showNotice("Please select a Month before calculating.", "Month Required");
+            document.getElementById('monthSelect').focus();
+            return;
+        }
+
+        const monthLabel = monthVal.split('|')[0];
+        const maxDaysInMonth = parseInt(monthVal.split('|')[1]);
+
+        const totalInput = document.getElementById('totalAmount');
+        const totalAmt = parseFloat(totalInput.value);
+
+        if (isNaN(totalAmt) || totalAmt <= 0) {
+            showNotice("Please enter a valid Total Amount.", "Amount Required");
+            totalInput.focus();
+            return;
+        }
+
+        const rows = document.querySelectorAll('.member-row');
+        if (rows.length === 0) {
+            showNotice("Please add at least one member.", "Empty List");
+            return;
+        }
+
+        let members = [];
+        let totalDays = 0;
+        let totalPaid = 0;
+
+        for (let idx = 0; idx < rows.length; idx++) {
+            const row = rows[idx];
+            const nameInput = row.querySelector('.m-name');
+            const daysInput = row.querySelector('.m-days');
+            const name = nameInput.value.trim();
+            const daysVal = daysInput.value.trim();
+            const days = parseFloat(daysVal);
+            const paid = parseFloat(row.querySelector('.m-paid').value) || 0;
+
+            if (name === '') {
+                showNotice(`Row ${idx + 1} has a blank Name. Please enter a name or remove the empty row.`, "Blank Row Found");
+                nameInput.focus();
+                return;
+            }
+
+            if (daysVal === '' || isNaN(days) || days <= 0) {
+                showNotice(`Please enter valid Days for "${name}" (Row ${idx + 1}).`, "Invalid Days");
+                daysInput.focus();
+                return;
+            }
+
+            if (days > maxDaysInMonth) {
+                showNotice(`Days for "${name}" cannot exceed ${maxDaysInMonth} days for ${monthLabel}.`, "Invalid Days");
+                daysInput.focus();
+                return;
+            }
+
+            totalDays += days;
+            totalPaid += paid;
+            members.push({ name, days, paid });
+        }
+
+        if (totalPaid === 0) {
+            showNotice("No paid amounts entered! Please enter who paid the bill so the final balance equals 0.", "Paid Amount Missing");
+            return;
+        }
+
+        if (Math.abs(totalAmt - totalPaid) > 0.05) {
+            showNotice("Total Amount and Paid amounts do not match. Please verify your details.", "Balance Mismatch");
+            return;
+        }
+
+        const perDay = totalAmt / totalDays;
+        const tbody = document.getElementById('rep-body');
+        tbody.innerHTML = '';
+
+        let sumShare = 0;
+        let sumBalance = 0;
+
+        members.forEach(m => {
+            const share = m.days * perDay;
+            const diff = m.paid - share;
+            sumShare += share;
+            sumBalance += diff;
+
+            let balText = '0.00';
+            let balClass = 'bal-zero';
+
+            if (diff < -0.005) {
+                balText = `-${Math.abs(diff).toFixed(2)}`;
+                balClass = 'bal-pay';
+            } else if (diff > 0.005) {
+                balText = `+${diff.toFixed(2)}`;
+                balClass = 'bal-get';
+            }
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${m.name}</td>
+                    <td>${share.toFixed(2)}</td>
+                    <td>${m.paid.toFixed(2)}</td>
+                    <td class="${balClass}">${balText}</td>
+                </tr>
+            `;
+        });
+
+        const group = document.getElementById('groupName').value.trim() || 'ROOM MESS ACCOUNT';
+        const activeCategoryLabel = currentTab === 'mess' ? 'MESS' : secondTabName.toUpperCase();
+
+        document.getElementById('rep-group').innerText = group.toUpperCase();
+        document.getElementById('rep-cat-month').innerText = `${activeCategoryLabel} STATEMENT • ${monthLabel.toUpperCase()}`;
+        document.getElementById('rep-total').innerText = totalAmt.toFixed(2);
+        document.getElementById('rep-rate').innerText = perDay.toFixed(2);
+
+        document.getElementById('foot-share').innerText = sumShare.toFixed(2);
+        document.getElementById('foot-paid').innerText = totalPaid.toFixed(2);
+        document.getElementById('foot-bal').innerText = Math.abs(sumBalance) < 0.05 ? '0.00' : sumBalance.toFixed(2);
+
+        document.getElementById('report-wrapper').style.display = 'block';
+        document.getElementById('report-wrapper').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openShareModal() {
+        document.getElementById('shareModal').style.display = 'flex';
+    }
+
+    function closeShareModal(e) {
+        if (!e || e.target.id === 'shareModal') {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+    }
+
+    function getFileName(ext) {
+        const group = (document.getElementById('groupName').value.trim() || 'Mess').replace(/\s+/g, '_');
+        const cat = (currentTab === 'mess' ? 'Mess' : secondTabName).replace(/\s+/g, '_');
+        const month = document.getElementById('monthSelect').value.split('|')[0].replace(/\s+/g, '_');
+        return `${group}_${cat}_${month}.${ext}`;
+    }
+
+    async function shareOrDownloadFile(blob, fileName, mimeType) {
+        const file = new File([blob], fileName, { type: mimeType });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    files: [file],
+                    title: fileName
+                });
+                return;
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+            }
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function exportJPG() {
+        closeShareModal();
+        const reportBox = document.getElementById('report-box');
+        const fileName = getFileName('jpg');
+        html2canvas(reportBox, { scale: 3, backgroundColor: '#ffffff' }).then(canvas => {
+            canvas.toBlob(blob => {
+                shareOrDownloadFile(blob, fileName, 'image/jpeg');
+            }, 'image/jpeg', 0.98);
+        });
+    }
+
+    function exportPDF() {
+        closeShareModal();
+        const reportBox = document.getElementById('report-box');
+        const fileName = getFileName('pdf');
+        html2canvas(reportBox, { scale: 3, backgroundColor: '#ffffff' }).then(canvas => {
+            const imgData = canvas.toDataURL('image/jpeg', 0.98);
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const margin = 15;
+            const imgWidth = pageWidth - (margin * 2);
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            
+            pdf.addImage(imgData, 'JPEG', margin, 15, imgWidth, imgHeight);
+            const pdfBlob = pdf.output('blob');
+            shareOrDownloadFile(pdfBlob, fileName, 'application/pdf');
+        });
+    }
+</script>
+
+</body>
+</html>
