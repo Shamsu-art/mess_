@@ -19,55 +19,54 @@
             --danger: #dc2626;
             --success: #16a34a;
         }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); margin: 0; padding: 12px; color: var(--text); }
         .app-container { max-width: 480px; margin: auto; }
         
         /* Navy Blue Headline Banner */
         .main-banner {
             background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #ffffff;
+            padding: 16px 18px;
             border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
         }
         .banner-text h1 {
             margin: 0;
-            color: #ffffff;
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 900;
             letter-spacing: 0.8px;
             line-height: 1.1;
         }
-        .banner-text span {
-            display: block;
-            color: #93c5fd;
+        .banner-text p {
+            margin: 4px 0 0;
             font-size: 12px;
-            font-weight: 600;
-            margin-top: 3px;
-            letter-spacing: 0.4px;
+            font-weight: 500;
+            color: #93c5fd;
+            letter-spacing: 0.5px;
         }
         .help-round-btn {
             width: 34px;
             height: 34px;
             border-radius: 50%;
             background: #ffffff;
-            color: #1e3a8a;
+            color: #0f172a;
             border: none;
-            font-size: 18px;
             font-weight: 900;
+            font-size: 18px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
             flex-shrink: 0;
         }
 
-        /* Center 2-Second Welcome Card */
+        /* 2-Second Center Welcome Card */
         .welcome-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -88,7 +87,7 @@
             padding: 26px 32px;
             border-radius: 18px;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.45);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.5);
             border: 1.5px solid rgba(255, 255, 255, 0.25);
             transform: scale(0.9);
             transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -96,32 +95,25 @@
         .welcome-overlay.show .welcome-card { transform: scale(1); }
         .welcome-card .w-top {
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 2px;
             color: #93c5fd;
             text-transform: uppercase;
             margin-bottom: 6px;
         }
         .welcome-card .w-main {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             color: #ffffff;
         }
 
         .card { background: var(--card); border-radius: 14px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 14px; }
         
-        /* Tabs with Edit Option */
-        .tabs { display: flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 14px; gap: 4px; }
-        .tab { flex: 1; text-align: center; padding: 10px 6px; font-weight: 700; font-size: 14px; border-radius: 8px; cursor: pointer; color: var(--muted); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        /* Tabs */
+        .tabs { display: flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 14px; user-select: none; }
+        .tab { flex: 1; text-align: center; padding: 10px; font-weight: 700; font-size: 14px; border-radius: 8px; cursor: pointer; color: var(--muted); transition: 0.2s; }
         .tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3); }
-        .edit-tab-icon {
-            font-size: 12px;
-            background: rgba(255,255,255,0.25);
-            padding: 2px 6px;
-            border-radius: 5px;
-            color: inherit;
-        }
 
         /* Form Inputs */
         .form-group { margin-bottom: 12px; }
@@ -131,10 +123,10 @@
         input:focus, select:focus { border-color: var(--accent); }
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-        /* Member List with Auto-Correct Sl No */
-        .list-header { display: grid; grid-template-columns: 28px 2.1fr 0.85fr 1.15fr 30px; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px 6px; text-transform: uppercase; }
-        .member-row { display: grid; grid-template-columns: 28px 2.1fr 0.85fr 1.15fr 30px; gap: 5px; margin-bottom: 8px; align-items: center; }
-        .sl-no { text-align: center; font-size: 12px; font-weight: 800; color: var(--primary); background: #eff6ff; border-radius: 6px; padding: 8px 2px; border: 1px solid #bfdbfe; }
+        /* Member List with Sl No */
+        .list-header { display: grid; grid-template-columns: 28px 2fr 0.85fr 1.15fr 30px; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px 6px; text-transform: uppercase; }
+        .member-row { display: grid; grid-template-columns: 28px 2fr 0.85fr 1.15fr 30px; gap: 5px; margin-bottom: 8px; align-items: center; }
+        .sl-no { font-size: 12px; font-weight: 800; color: var(--primary); text-align: center; background: #eff6ff; height: 35px; line-height: 35px; border-radius: 7px; border: 1px solid #dbeafe; }
         .member-row input { padding: 8px 5px; font-size: 13px; text-align: center; }
         .member-row input.m-name { text-align: left; padding-left: 8px; }
         .btn-del { background: #fee2e2; color: var(--danger); border: none; border-radius: 8px; height: 35px; font-weight: bold; cursor: pointer; font-size: 13px; }
@@ -172,11 +164,7 @@
 
         tfoot td { background: #e2e8f0; font-weight: 800; color: #0f172a; border-top: 2px solid #94a3b8; border-bottom: none; font-size: 13px; }
 
-        .rep-footer-strip {
-            height: 12px;
-            background: linear-gradient(135deg, #0f172a, #1e3a8a);
-            width: 100%;
-        }
+        .rep-footer-strip { height: 12px; background: linear-gradient(135deg, #0f172a, #1e3a8a); width: 100%; }
 
         .bal-pay { color: #dc2626; font-weight: 800; }
         .bal-get { color: #16a34a; font-weight: 800; }
@@ -189,7 +177,7 @@
         .designer-credit span { color: var(--primary); font-weight: 800; }
 
         /* Modals */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); z-index: 1000; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.68); z-index: 1000; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
         .modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); animation: popIn 0.2s ease-out; }
         @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal-box h3 { margin: 0 0 8px; font-size: 17px; color: var(--primary-dark); }
@@ -199,14 +187,14 @@
         .btn-pdf { background: #dc2626; color: #fff; }
         .btn-cancel { background: #e2e8f0; color: var(--text); margin-top: 10px; }
 
-        /* Custom Alert & Help Modal */
+        /* Custom Navy Blue Modal */
         .custom-alert-box {
             background: linear-gradient(135deg, #0f172a, #1e3a8a);
             color: #ffffff;
             width: 100%;
             max-width: 360px;
             border-radius: 16px;
-            padding: 20px;
+            padding: 20px 18px;
             text-align: center;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -229,19 +217,31 @@
             color: #f8fafc;
             font-weight: 500;
         }
+        .modal-input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #93c5fd;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 14px;
+        }
         .lang-switch {
             display: flex;
-            background: rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.12);
             border-radius: 8px;
             padding: 3px;
             margin-bottom: 12px;
         }
         .lang-btn {
             flex: 1;
+            padding: 6px;
             border: none;
             background: transparent;
             color: #cbd5e1;
-            padding: 6px;
             font-size: 12px;
             font-weight: 700;
             border-radius: 6px;
@@ -253,50 +253,37 @@
         }
         .help-steps {
             text-align: left;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #e2e8f0;
             margin: 0 0 14px;
-            padding-left: 18px;
-            line-height: 1.6;
+            padding-left: 16px;
+            line-height: 1.55;
         }
-        .backup-section {
-            background: rgba(255,255,255,0.08);
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 12px;
-            border: 1px solid rgba(255,255,255,0.15);
-        }
-        .backup-title {
-            font-size: 11px;
-            font-weight: 700;
-            color: #93c5fd;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-        .backup-btns {
+        .help-steps li { margin-bottom: 5px; }
+        .backup-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
+            margin-bottom: 10px;
         }
-        .btn-bk {
+        .btn-backup {
             background: #3b82f6;
             color: #fff;
             border: none;
-            border-radius: 8px;
-            padding: 9px 8px;
-            font-size: 12px;
+            border-radius: 9px;
+            padding: 10px 8px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
         }
-        .btn-rs {
-            background: #8b5cf6;
-            color: #fff;
+        .btn-restore {
+            background: #f59e0b;
+            color: #0f172a;
             border: none;
-            border-radius: 8px;
-            padding: 9px 8px;
-            font-size: 12px;
-            font-weight: 700;
+            border-radius: 9px;
+            padding: 10px 8px;
+            font-size: 12.5px;
+            font-weight: 800;
             cursor: pointer;
         }
         .btn-alert-ok {
@@ -304,7 +291,7 @@
             color: #0f172a;
             border: none;
             border-radius: 10px;
-            padding: 10px 24px;
+            padding: 10px 20px;
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
@@ -317,32 +304,15 @@
             text-decoration: none;
             border-radius: 10px;
             padding: 10px 16px;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 800;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
-        }
-        .modal-input {
-            width: 100%;
-            padding: 11px;
-            border-radius: 8px;
-            border: none;
-            margin-bottom: 14px;
-            font-size: 15px;
-            text-align: center;
-            font-weight: 700;
-            color: #0f172a;
-        }
-        .user-badge {
-            font-size: 11px;
-            color: #cbd5e1;
             margin-bottom: 8px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
         }
     </style>
 </head>
 <body>
 
-<!-- 2-Second Center Welcome Overlay -->
 <div id="welcomeOverlay" class="welcome-overlay">
     <div class="welcome-card">
         <div class="w-top">Welcome</div>
@@ -351,21 +321,19 @@
 </div>
 
 <div class="app-container">
-    <!-- Navy Blue Headline Banner -->
     <div class="main-banner">
         <div class="banner-text">
             <h1>SHA'Z MESS</h1>
-            <span>Smart Calculation</span>
+            <p>Smart Calculation</p>
         </div>
-        <button class="help-round-btn" onclick="openHelpModal()" title="Help & Support">?</button>
+        <button class="help-round-btn" onclick="openHelpModal()" title="Help">?</button>
     </div>
 
     <div class="card">
         <div class="tabs">
             <div class="tab active" id="tab-mess" onclick="switchTab('mess')">Mess</div>
-            <div class="tab" id="tab-water" onclick="switchTab('water')">
-                <span id="secondTabLabel">Water</span>
-                <span class="edit-tab-icon" onclick="openRenameModal(event)" title="Rename Tab">✎</span>
+            <div class="tab" id="tab-water" onclick="handleSecondTabClick()">
+                <span id="second-tab-label">Water</span>
             </div>
         </div>
 
@@ -437,7 +405,7 @@
             <div class="rep-footer-strip"></div>
         </div>
 
-        <button class="btn btn-share" onclick="openShareModal()">Share / Export Report</button>
+        <button class="btn btn-share" onclick="openShareModal()">Share / Download Report</button>
     </div>
 
     <div class="designer-credit">
@@ -445,35 +413,47 @@
     </div>
 </div>
 
-<!-- One-Time User Name Setup Modal -->
+<!-- First-Time Name Setup Modal -->
 <div class="modal-overlay" id="nameSetupModal">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
-        <h4>Welcome to Sha'z Mess</h4>
-        <p style="font-size:13px; margin-bottom:12px;">Enter your name once to personalize your app and cloud backups.</p>
-        <input type="text" id="setupUserNameInput" class="modal-input" placeholder="Enter Your Name">
-        <button class="btn-alert-ok" onclick="saveInitialUserName()">Continue</button>
+        <h4>Welcome</h4>
+        <p>Please enter your name once to set up your profile & cloud backup.</p>
+        <input type="text" id="setupUserName" class="modal-input" placeholder="Enter Your Name">
+        <button class="btn-alert-ok" onclick="saveUserProfile()">Continue</button>
     </div>
 </div>
 
-<!-- PIN Modal for Cloud Backup / Restore -->
-<div class="modal-overlay" id="pinModal" onclick="closePinModal(event)">
+<!-- Edit Second Category Modal -->
+<div class="modal-overlay" id="editCatModal" onclick="closeEditCatModal(event)">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
-        <h4 id="pinModalTitle">Cloud Backup</h4>
-        <div class="user-badge" id="pinUserDisplay">User: -</div>
-        <p id="pinModalDesc" style="font-size:13px; margin-bottom:12px;">Enter any simple PIN (1 or more digits/letters) to lock your backup.</p>
-        <input type="text" id="pinInput" class="modal-input" placeholder="Enter PIN (e.g. 1 or 12)">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn-alert-ok" style="background:#94a3b8; color:#fff;" onclick="closePinModal()">Cancel</button>
-            <button class="btn-alert-ok" id="pinConfirmBtn" onclick="executeCloudAction()">Confirm</button>
+        <h4>Edit Category Name</h4>
+        <p>Enter a custom name (e.g., Water, Gas, WiFi, Rent):</p>
+        <input type="text" id="customCatInput" class="modal-input" placeholder="Category Name" maxlength="15">
+        <div class="backup-row">
+            <button class="btn-alert-ok" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeEditCatModal()">Cancel</button>
+            <button class="btn-alert-ok" onclick="saveSecondTabName()">Save</button>
         </div>
     </div>
 </div>
 
-<!-- Share / Export Modal -->
+<!-- PIN Modal for Backup / Restore -->
+<div class="modal-overlay" id="pinModal" onclick="closePinModal(event)">
+    <div class="custom-alert-box" onclick="event.stopPropagation()">
+        <h4 id="pinModalTitle">Cloud Backup</h4>
+        <p id="pinModalDesc">Enter a simple PIN (1 or 2 digits)</p>
+        <input type="text" id="pinInput" class="modal-input" placeholder="PIN (e.g., 12)" maxlength="6">
+        <div class="backup-row">
+            <button class="btn-alert-ok" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closePinModal()">Cancel</button>
+            <button class="btn-alert-ok" id="pinActionBtn" onclick="executePinAction()">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Share Modal -->
 <div class="modal-overlay" id="shareModal" onclick="closeShareModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
         <h3>Share Statement</h3>
-        <p>Direct share to WhatsApp or save file</p>
+        <p>Choose format to share directly or save</p>
         <div class="modal-btns">
             <button class="btn btn-jpg" onclick="exportJPG()">Share JPG</button>
             <button class="btn btn-pdf" onclick="exportPDF()">Share PDF</button>
@@ -482,51 +462,28 @@
     </div>
 </div>
 
-<!-- Rename Second Tab Modal -->
-<div class="modal-overlay" id="renameModal" onclick="closeRenameModal(event)">
-    <div class="custom-alert-box" onclick="event.stopPropagation()">
-        <h4>Rename Category</h4>
-        <p style="font-size:13px; margin-bottom:12px;">Enter a custom name for the second tab (e.g. Water, Gas, WiFi, Rent):</p>
-        <input type="text" id="renameInput" class="modal-input" placeholder="Enter Category Name">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn-alert-ok" style="background:#94a3b8; color:#fff;" onclick="closeRenameModal()">Cancel</button>
-            <button class="btn-alert-ok" onclick="saveTabRename()">Save</button>
-        </div>
-    </div>
-</div>
-
-<!-- Help & Support Modal (English / Malayalam + Cloud Backup) -->
+<!-- Help Modal -->
 <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
-        <h4>Help & Support</h4>
-        
+        <h4>Help & Cloud Backup</h4>
         <div class="lang-switch">
-            <button class="lang-btn active" id="btn-lang-en" onclick="setHelpLang('en')">English</button>
-            <button class="lang-btn" id="btn-lang-ml" onclick="setHelpLang('ml')">മലയാളം</button>
+            <button class="lang-btn active" id="lang-en" onclick="setHelpLang('en')">English</button>
+            <button class="lang-btn" id="lang-ml" onclick="setHelpLang('ml')">മലയാളം</button>
         </div>
-
         <ul class="help-steps" id="help-en">
-            <li>Select <b>Mess</b> or rename the second tab (<b>Water ✎</b>) as needed.</li>
-            <li>Choose the <b>Month</b> and enter the <b>Total Amount</b>.</li>
-            <li>Enter member names, days stayed, and paid amounts (names auto-save on your device).</li>
-            <li><b>Important:</b> Calculate at the end of the month (or close the account up to that specific date for everyone together) for 100% accurate results.</li>
+            <li>Select <b>Mess</b> or <b>Water</b> tab (<b>Double Tap</b> the second tab to rename it to Gas, WiFi, etc.).</li>
+            <li><b>Calculate at the end of the month</b> (or close the account up to that specific date for everyone together) for 100% accurate results.</li>
+            <li>Names auto-save on your phone. Use <b>Backup</b> with a simple PIN to save data to Cloud.</li>
         </ul>
-
         <ul class="help-steps" id="help-ml" style="display:none;">
-            <li><b>Mess</b> അല്ലെങ്കിൽ രണ്ടാമത്തെ ടാബ് (<b>Water ✎</b>) ആവശ്യാനുസരണം പേര് മാറ്റി തിരഞ്ഞെടുക്കുക.</li>
-            <li><b>മാസം (Month)</b> തിരഞ്ഞെടുത്ത ശേഷം ആകെ ചെലവായ <b>Total Amount</b> നൽകുക.</li>
-            <li>ഓരോരുത്തരുടെയും പേര്, നിന്ന ദിവസങ്ങൾ, വാങ്ങിയ തുക (Paid) എന്നിവ നൽകുക (പേരുകൾ ഫോണിൽ തനിയെ സേവ് ആകും).</li>
-            <li><b>പ്രത്യേകം ശ്രദ്ധിക്കുക:</b> കൃത്യമായ കണക്ക് ലഭിക്കാൻ മാസാവസാനമോ, അല്ലെങ്കിൽ ആ പ്രത്യേക തീയതി വരെ എല്ലാവരുടെയും കണക്ക് ഒരുമിച്ച് ക്ലോസ് ചെയ്തോ കണക്ക് കൂട്ടുക.</li>
+            <li><b>Mess</b> അല്ലെങ്കിൽ <b>Water</b> തിരഞ്ഞെടുക്കുക (രണ്ടാമത്തെ ടാബിൽ <b>Double Tap</b> ചെയ്താൽ Gas, WiFi എന്നിങ്ങനെ പേര് മാറ്റാം).</li>
+            <li>കൃത്യമായ കണക്ക് ലഭിക്കാൻ <b>മാസാവസാനമോ</b> അല്ലെങ്കിൽ ആ തീയതി വരെ <b>എല്ലാവരുടെയും കണക്ക് ഒരുമിച്ച് ക്ലോസ് ചെയ്തോ</b> കണക്ക് കൂട്ടുക.</li>
+            <li>പേരുകൾ ഫോണിൽ തനിയെ സേവ് ആകും. ഒരു ചെറിയ PIN നൽകി <b>Cloud Backup</b> ചെയ്യാവുന്നതാണ്.</li>
         </ul>
-
-        <div class="backup-section">
-            <div class="backup-title" id="bkUserTitle">Cloud Backup & Restore</div>
-            <div class="backup-btns">
-                <button class="btn-bk" onclick="openPinModal('backup')">☁ Backup Data</button>
-                <button class="btn-rs" onclick="openPinModal('restore')">↻ Restore Data</button>
-            </div>
+        <div class="backup-row">
+            <button class="btn-backup" onclick="openPinModal('backup')">☁️ Cloud Backup</button>
+            <button class="btn-restore" onclick="openPinModal('restore')">🔄 Cloud Restore</button>
         </div>
-
         <a href="https://wa.me/971545429409?text=Mess%20Calculation" target="_blank" class="btn-wa-help">
             WhatsApp Support
         </a>
@@ -534,7 +491,7 @@
     </div>
 </div>
 
-<!-- Custom Navy Blue Notification Modal -->
+<!-- Custom Notice Modal -->
 <div class="modal-overlay" id="customAlertModal" onclick="closeCustomAlert()">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4 id="alertTitle">Notice</h4>
@@ -544,12 +501,12 @@
 </div>
 
 <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_wsAd4k4xKLW2bX3GUnbDDAkTEtyZ-BPg3dQz56yL1e6t30_0UUoS37iilJBGmlid/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_wsAd4k4xKLW2bX3GUnbDDAkTEtyZ-BPg3dQz56yL1e6t30_0UUoS37iilJBGmlid/exec";
 
     let currentTab = 'mess';
     let secondTabName = 'Water';
-    let pinActionMode = 'backup';
+    let pinMode = 'backup';
+    let lastTabTapTime = 0;
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     function showNotice(msg, title = "Attention") {
@@ -563,8 +520,6 @@
     }
 
     function openHelpModal() {
-        const uName = localStorage.getItem('shaz_app_username') || 'User';
-        document.getElementById('bkUserTitle').innerText = `Cloud Backup (${uName})`;
         document.getElementById('helpModal').style.display = 'flex';
     }
 
@@ -575,183 +530,80 @@
     }
 
     function setHelpLang(lang) {
-        document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
-        document.getElementById('btn-lang-ml').classList.toggle('active', lang === 'ml');
+        document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('lang-ml').classList.toggle('active', lang === 'ml');
         document.getElementById('help-en').style.display = lang === 'en' ? 'block' : 'none';
         document.getElementById('help-ml').style.display = lang === 'ml' ? 'block' : 'none';
     }
 
     window.onload = function() {
-        const overlay = document.getElementById('welcomeOverlay');
-        setTimeout(() => overlay.classList.add('show'), 100);
+        const welcome = document.getElementById('welcomeOverlay');
+        setTimeout(() => welcome.classList.add('show'), 100);
         setTimeout(() => {
-            overlay.classList.remove('show');
-            checkInitialUserName();
+            welcome.classList.remove('show');
+            checkUserProfile();
         }, 2100);
-
-        initMonths();
-        const savedGroup = localStorage.getItem('shaz_mess_group');
-        if (savedGroup) document.getElementById('groupName').value = savedGroup;
 
         const savedSecondTab = localStorage.getItem('shaz_second_tab_name');
         if (savedSecondTab) {
             secondTabName = savedSecondTab;
-            document.getElementById('secondTabLabel').innerText = secondTabName;
+            document.getElementById('second-tab-label').innerText = secondTabName;
         }
 
+        initMonths();
+        const savedGroup = localStorage.getItem('shaz_mess_group');
+        if (savedGroup) document.getElementById('groupName').value = savedGroup;
         loadMembers();
     };
 
-    function checkInitialUserName() {
-        const uName = localStorage.getItem('shaz_app_username');
-        if (!uName) {
+    function checkUserProfile() {
+        const userName = localStorage.getItem('shaz_user_profile_name');
+        if (!userName) {
             document.getElementById('nameSetupModal').style.display = 'flex';
         }
     }
 
-    function saveInitialUserName() {
-        const val = document.getElementById('setupUserNameInput').value.trim();
-        if (!val) {
+    function saveUserProfile() {
+        const name = document.getElementById('setupUserName').value.trim();
+        if (!name) {
             showNotice("Please enter your name to continue.", "Name Required");
             return;
         }
-        localStorage.setItem('shaz_app_username', val);
+        localStorage.setItem('shaz_user_profile_name', name);
         document.getElementById('nameSetupModal').style.display = 'none';
     }
 
-    function openPinModal(mode) {
-        pinActionMode = mode;
-        const uName = localStorage.getItem('shaz_app_username');
-        if (!uName) {
-            closeHelpModal();
-            document.getElementById('nameSetupModal').style.display = 'flex';
-            return;
-        }
-        closeHelpModal();
-        document.getElementById('pinUserDisplay').innerText = `Account: ${uName}`;
-        document.getElementById('pinInput').value = '';
-        
-        if (mode === 'backup') {
-            document.getElementById('pinModalTitle').innerText = "Cloud Backup";
-            document.getElementById('pinModalDesc').innerText = "Enter any simple PIN (1 or 2 digits) to save your backup.";
-            document.getElementById('pinConfirmBtn').innerText = "Save Backup";
+    function handleSecondTabClick() {
+        const now = new Date().getTime();
+        if (now - lastTabTapTime < 350) {
+            openEditCatModal();
         } else {
-            document.getElementById('pinModalTitle').innerText = "Restore Backup";
-            document.getElementById('pinModalDesc').innerText = `Welcome back ${uName}! Enter your PIN to restore data.`;
-            document.getElementById('pinConfirmBtn').innerText = "Restore";
+            switchTab('water');
         }
-        document.getElementById('pinModal').style.display = 'flex';
+        lastTabTapTime = now;
     }
 
-    function closePinModal(e) {
-        if (!e || e.target.id === 'pinModal') {
-            document.getElementById('pinModal').style.display = 'none';
-        }
+    function openEditCatModal() {
+        document.getElementById('customCatInput').value = secondTabName;
+        document.getElementById('editCatModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('customCatInput').focus(), 100);
     }
 
-    async function executeCloudAction() {
-        const pin = document.getElementById('pinInput').value.trim();
-        const uName = localStorage.getItem('shaz_app_username');
-
-        if (!pin) {
-            showNotice("Please enter a PIN (1 or more digits).", "PIN Required");
-            return;
-        }
-
-        if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE" || !GOOGLE_SCRIPT_URL.startsWith("http")) {
-            closePinModal();
-            showNotice("Cloud Backup server URL is not configured yet in the code.", "Setup Required");
-            return;
-        }
-
-        const btn = document.getElementById('pinConfirmBtn');
-        const origText = btn.innerText;
-        btn.innerText = "Please wait...";
-        btn.disabled = true;
-
-        try {
-            if (pinActionMode === 'backup') {
-                const backupPayload = {
-                    groupName: localStorage.getItem('shaz_mess_group') || '',
-                    secondTabName: localStorage.getItem('shaz_second_tab_name') || 'Water',
-                    messMembers: JSON.parse(localStorage.getItem('shaz_members_mess') || '[]'),
-                    waterMembers: JSON.parse(localStorage.getItem('shaz_members_water') || '[]')
-                };
-
-                const res = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        action: 'backup',
-                        userName: uName,
-                        pin: pin,
-                        backupData: backupPayload
-                    })
-                });
-                const result = await res.json();
-                closePinModal();
-                if (result.status === 'success') {
-                    showNotice("Your data has been backed up securely!", "Backup Complete");
-                } else {
-                    showNotice(result.message || "Backup failed.", "Error");
-                }
-            } else {
-                const res = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        action: 'restore',
-                        userName: uName,
-                        pin: pin
-                    })
-                });
-                const result = await res.json();
-                closePinModal();
-                if (result.status === 'success' && result.backupData) {
-                    const d = result.backupData;
-                    localStorage.setItem('shaz_mess_group', d.groupName || '');
-                    localStorage.setItem('shaz_second_tab_name', d.secondTabName || 'Water');
-                    localStorage.setItem('shaz_members_mess', JSON.stringify(d.messMembers || []));
-                    localStorage.setItem('shaz_members_water', JSON.stringify(d.waterMembers || []));
-
-                    document.getElementById('groupName').value = d.groupName || '';
-                    secondTabName = d.secondTabName || 'Water';
-                    document.getElementById('secondTabLabel').innerText = secondTabName;
-                    loadMembers();
-                    showNotice("Your saved names and group settings have been restored!", "Restore Successful");
-                } else {
-                    showNotice(result.message || "Could not restore data.", "Restore Failed");
-                }
-            }
-        } catch (err) {
-            closePinModal();
-            showNotice("Network error. Please check your internet connection.", "Connection Error");
-        } finally {
-            btn.innerText = origText;
-            btn.disabled = false;
+    function closeEditCatModal(e) {
+        if (!e || e.target.id === 'editCatModal') {
+            document.getElementById('editCatModal').style.display = 'none';
         }
     }
 
-    function openRenameModal(e) {
-        e.stopPropagation();
-        document.getElementById('renameInput').value = secondTabName;
-        document.getElementById('renameModal').style.display = 'flex';
-    }
-
-    function closeRenameModal(e) {
-        if (!e || e.target.id === 'renameModal') {
-            document.getElementById('renameModal').style.display = 'none';
+    function saveSecondTabName() {
+        const val = document.getElementById('customCatInput').value.trim();
+        if (val) {
+            secondTabName = val;
+            document.getElementById('second-tab-label').innerText = secondTabName;
+            localStorage.setItem('shaz_second_tab_name', secondTabName);
         }
-    }
-
-    function saveTabRename() {
-        const newName = document.getElementById('renameInput').value.trim();
-        if (!newName) {
-            showNotice("Please enter a valid name.", "Name Required");
-            return;
-        }
-        secondTabName = newName;
-        document.getElementById('secondTabLabel').innerText = secondTabName;
-        localStorage.setItem('shaz_second_tab_name', secondTabName);
-        closeRenameModal();
+        closeEditCatModal();
+        switchTab('water');
     }
 
     function initMonths() {
@@ -803,6 +655,14 @@
         loadMembers();
     }
 
+    function updateSerialNumbers() {
+        const rows = document.querySelectorAll('.member-row');
+        rows.forEach((row, index) => {
+            const sl = row.querySelector('.sl-no');
+            if (sl) sl.innerText = index + 1;
+        });
+    }
+
     function loadMembers() {
         const list = document.getElementById('members-list');
         list.innerHTML = '';
@@ -815,13 +675,7 @@
             addMemberRow('', defDays, '', false);
             addMemberRow('', defDays, '', false);
         }
-    }
-
-    function updateSerialNumbers() {
-        const slBadges = document.querySelectorAll('.sl-no');
-        slBadges.forEach((badge, index) => {
-            badge.innerText = index + 1;
-        });
+        updateSerialNumbers();
     }
 
     function addMemberRow(name = '', days = null, paid = '', shouldSave = true) {
@@ -899,13 +753,13 @@
             const paid = parseFloat(row.querySelector('.m-paid').value) || 0;
 
             if (name === '') {
-                showNotice(`Row ${idx + 1} has a blank Name. Please enter a name or remove the empty row.`, "Blank Row Found");
+                showNotice(`Row #${idx + 1} has a blank Name. Please enter a name or remove the empty row.`, "Blank Row Found");
                 nameInput.focus();
                 return;
             }
 
             if (daysVal === '' || isNaN(days) || days <= 0) {
-                showNotice(`Please enter valid Days for "${name}" (Row ${idx + 1}).`, "Invalid Days");
+                showNotice(`Please enter valid Days for "${name}" (Row #${idx + 1}).`, "Invalid Days");
                 daysInput.focus();
                 return;
             }
@@ -966,10 +820,10 @@
         });
 
         const group = document.getElementById('groupName').value.trim() || 'ROOM MESS ACCOUNT';
-        const activeCategoryLabel = currentTab === 'mess' ? 'MESS' : secondTabName.toUpperCase();
+        const activeCatTitle = currentTab === 'mess' ? 'MESS' : secondTabName.toUpperCase();
 
         document.getElementById('rep-group').innerText = group.toUpperCase();
-        document.getElementById('rep-cat-month').innerText = `${activeCategoryLabel} STATEMENT • ${monthLabel.toUpperCase()}`;
+        document.getElementById('rep-cat-month').innerText = `${activeCatTitle} STATEMENT • ${monthLabel.toUpperCase()}`;
         document.getElementById('rep-total').innerText = totalAmt.toFixed(2);
         document.getElementById('rep-rate').innerText = perDay.toFixed(2);
 
@@ -979,6 +833,120 @@
 
         document.getElementById('report-wrapper').style.display = 'block';
         document.getElementById('report-wrapper').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openPinModal(mode) {
+        let userName = localStorage.getItem('shaz_user_profile_name');
+        if (!userName) {
+            closeHelpModal();
+            document.getElementById('nameSetupModal').style.display = 'flex';
+            return;
+        }
+        pinMode = mode;
+        closeHelpModal();
+        document.getElementById('pinInput').value = '';
+        if (mode === 'backup') {
+            document.getElementById('pinModalTitle').innerText = 'Cloud Backup';
+            document.getElementById('pinModalDesc').innerText = `User: ${userName}\nCreate a simple PIN (1 or 2 digits) to lock your backup:`;
+            document.getElementById('pinActionBtn').innerText = 'Save Backup';
+        } else {
+            document.getElementById('pinModalTitle').innerText = 'Cloud Restore';
+            document.getElementById('pinModalDesc').innerText = `Welcome back, ${userName}!\nEnter your PIN to restore data:`;
+            document.getElementById('pinActionBtn').innerText = 'Restore';
+        }
+        document.getElementById('pinModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function closePinModal(e) {
+        if (!e || e.target.id === 'pinModal') {
+            document.getElementById('pinModal').style.display = 'none';
+        }
+    }
+
+    function executePinAction() {
+        const pin = document.getElementById('pinInput').value.trim();
+        const userName = localStorage.getItem('shaz_user_profile_name');
+
+        if (!pin) {
+            showNotice("Please enter a PIN (1 or 2 digits).", "PIN Required");
+            return;
+        }
+
+        const btn = document.getElementById('pinActionBtn');
+        btn.innerText = 'Please wait...';
+        btn.disabled = true;
+
+        if (pinMode === 'backup') {
+            const payload = {
+                action: 'backup',
+                username: userName,
+                pin: pin,
+                data: {
+                    groupName: localStorage.getItem('shaz_mess_group') || '',
+                    secondTabName: localStorage.getItem('shaz_second_tab_name') || 'Water',
+                    messMembers: JSON.parse(localStorage.getItem('shaz_members_mess') || '[]'),
+                    waterMembers: JSON.parse(localStorage.getItem('shaz_members_water') || '[]')
+                }
+            };
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(res => {
+                btn.disabled = false;
+                closePinModal();
+                if (res.status === 'success') {
+                    showNotice("Your data has been backed up securely to Cloud!", "Backup Successful");
+                } else {
+                    showNotice(res.message || "Backup failed. Please try again.", "Error");
+                }
+            })
+            .catch(() => {
+                btn.disabled = false;
+                closePinModal();
+                showNotice("Network error. Please check your internet connection.", "Connection Failed");
+            });
+
+        } else {
+            const payload = {
+                action: 'restore',
+                username: userName,
+                pin: pin
+            };
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(res => {
+                btn.disabled = false;
+                closePinModal();
+                if (res.status === 'success' && res.data) {
+                    const d = res.data;
+                    localStorage.setItem('shaz_mess_group', d.groupName || '');
+                    localStorage.setItem('shaz_second_tab_name', d.secondTabName || 'Water');
+                    localStorage.setItem('shaz_members_mess', JSON.stringify(d.messMembers || []));
+                    localStorage.setItem('shaz_members_water', JSON.stringify(d.waterMembers || []));
+
+                    document.getElementById('groupName').value = d.groupName || '';
+                    secondTabName = d.secondTabName || 'Water';
+                    document.getElementById('second-tab-label').innerText = secondTabName;
+                    loadMembers();
+                    showNotice("Your saved groups and member lists have been restored!", "Restore Successful");
+                } else {
+                    showNotice(res.message || "Invalid PIN or no backup found for your name.", "Restore Failed");
+                }
+            })
+            .catch(() => {
+                btn.disabled = false;
+                closePinModal();
+                showNotice("Network error. Please check your internet connection.", "Connection Failed");
+            });
+        }
     }
 
     function openShareModal() {
@@ -993,7 +961,7 @@
 
     function getFileName(ext) {
         const group = (document.getElementById('groupName').value.trim() || 'Mess').replace(/\s+/g, '_');
-        const cat = (currentTab === 'mess' ? 'Mess' : secondTabName).replace(/\s+/g, '_');
+        const cat = currentTab === 'mess' ? 'Mess' : secondTabName.replace(/\s+/g, '_');
         const month = document.getElementById('monthSelect').value.split('|')[0].replace(/\s+/g, '_');
         return `${group}_${cat}_${month}.${ext}`;
     }
@@ -1016,7 +984,7 @@
         link.download = fileName;
         link.href = url;
         link.click();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
     function exportJPG() {
