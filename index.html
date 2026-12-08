@@ -21,6 +21,7 @@
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); margin: 0; padding: 12px; color: var(--text); }
+        body.no-scroll { overflow: hidden; height: 100vh; }
         .app-container { max-width: 480px; margin: auto; }
         
         /* Navy Blue Headline Banner */
@@ -177,7 +178,7 @@
         .designer-credit span { color: var(--primary); font-weight: 800; }
 
         /* Modals */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.68); z-index: 1000; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.72); z-index: 1000; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); touch-action: none; }
         .modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); animation: popIn 0.2s ease-out; }
         @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal-box h3 { margin: 0 0 8px; font-size: 17px; color: var(--primary-dark); }
@@ -199,8 +200,9 @@
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.15);
             animation: popIn 0.2s ease-out;
-            max-height: 90vh;
+            max-height: 88vh;
             overflow-y: auto;
+            touch-action: pan-y;
         }
         .custom-alert-box h4 {
             margin: 0 0 10px;
@@ -211,11 +213,12 @@
             text-transform: uppercase;
         }
         .custom-alert-box p {
-            margin: 0 0 16px;
-            font-size: 14px;
+            margin: 0 0 14px;
+            font-size: 13.5px;
             line-height: 1.5;
             color: #f8fafc;
             font-weight: 500;
+            white-space: pre-line;
         }
         .modal-input {
             width: 100%;
@@ -227,7 +230,16 @@
             font-size: 15px;
             font-weight: 700;
             text-align: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+        }
+        .input-label-sm {
+            display: block;
+            text-align: left;
+            font-size: 11px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-transform: uppercase;
         }
         .lang-switch {
             display: flex;
@@ -413,7 +425,7 @@
     </div>
 </div>
 
-<!-- First-Time Name Setup Modal -->
+<!-- One-Time Name Setup Modal -->
 <div class="modal-overlay" id="nameSetupModal">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4>Welcome</h4>
@@ -428,28 +440,36 @@
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4>Edit Category Name</h4>
         <p>Enter a custom name (e.g., Water, Gas, WiFi, Rent):</p>
-        <input type="text" id="customCatInput" class="modal-input" placeholder="Category Name" maxlength="15">
+        <input type="text" id="customCatInput" class="modal-input" placeholder="Category Name">
         <div class="backup-row">
-            <button class="btn-alert-ok" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeEditCatModal()">Cancel</button>
+            <button class="btn-alert-ok" style="background:#94a3b8; color:#0f172a;" onclick="closeEditCatModal()">Cancel</button>
             <button class="btn-alert-ok" onclick="saveSecondTabName()">Save</button>
         </div>
     </div>
 </div>
 
-<!-- PIN Modal for Backup / Restore -->
+<!-- Cloud Backup & Smart Restore PIN Modal -->
 <div class="modal-overlay" id="pinModal" onclick="closePinModal(event)">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4 id="pinModalTitle">Cloud Backup</h4>
         <p id="pinModalDesc">Enter a simple PIN (1 or 2 digits)</p>
-        <input type="text" id="pinInput" class="modal-input" placeholder="PIN (e.g., 12)" maxlength="6">
+        
+        <div id="recoveryNameGroup" style="display:none;">
+            <span class="input-label-sm" id="recoveryNameLabel">Your Backup Name:</span>
+            <input type="text" id="recoveryNameInput" class="modal-input" placeholder="Enter Exact Backup Name">
+        </div>
+
+        <span class="input-label-sm" id="pinInputLabel">PIN:</span>
+        <input type="text" id="pinInput" class="modal-input" maxlength="6" placeholder="Enter PIN (e.g. 12)">
+        
         <div class="backup-row">
-            <button class="btn-alert-ok" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closePinModal()">Cancel</button>
+            <button class="btn-alert-ok" style="background:#94a3b8; color:#0f172a;" onclick="closePinModal()">Cancel</button>
             <button class="btn-alert-ok" id="pinActionBtn" onclick="executePinAction()">Confirm</button>
         </div>
     </div>
 </div>
 
-<!-- Share Modal -->
+<!-- Share Options Modal -->
 <div class="modal-overlay" id="shareModal" onclick="closeShareModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
         <h3>Share Statement</h3>
@@ -462,7 +482,7 @@
     </div>
 </div>
 
-<!-- Help Modal -->
+<!-- Help & Cloud Backup Modal -->
 <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4>Help & Cloud Backup</h4>
@@ -470,20 +490,24 @@
             <button class="lang-btn active" id="lang-en" onclick="setHelpLang('en')">English</button>
             <button class="lang-btn" id="lang-ml" onclick="setHelpLang('ml')">മലയാളം</button>
         </div>
+        
         <ul class="help-steps" id="help-en">
             <li>Select <b>Mess</b> or <b>Water</b> tab (<b>Double Tap</b> the second tab to rename it to Gas, WiFi, etc.).</li>
             <li><b>Calculate at the end of the month</b> (or close the account up to that specific date for everyone together) for 100% accurate results.</li>
             <li>Names auto-save on your phone. Use <b>Backup</b> with a simple PIN to save data to Cloud.</li>
         </ul>
+
         <ul class="help-steps" id="help-ml" style="display:none;">
             <li><b>Mess</b> അല്ലെങ്കിൽ <b>Water</b> തിരഞ്ഞെടുക്കുക (രണ്ടാമത്തെ ടാബിൽ <b>Double Tap</b> ചെയ്താൽ Gas, WiFi എന്നിങ്ങനെ പേര് മാറ്റാം).</li>
             <li>കൃത്യമായ കണക്ക് ലഭിക്കാൻ <b>മാസാവസാനമോ</b> അല്ലെങ്കിൽ ആ തീയതി വരെ <b>എല്ലാവരുടെയും കണക്ക് ഒരുമിച്ച് ക്ലോസ് ചെയ്തോ</b> കണക്ക് കൂട്ടുക.</li>
             <li>പേരുകൾ ഫോണിൽ തനിയെ സേവ് ആകും. ഒരു ചെറിയ PIN നൽകി <b>Cloud Backup</b> ചെയ്യാവുന്നതാണ്.</li>
         </ul>
+
         <div class="backup-row">
             <button class="btn-backup" onclick="openPinModal('backup')">☁️ Cloud Backup</button>
             <button class="btn-restore" onclick="openPinModal('restore')">🔄 Cloud Restore</button>
         </div>
+
         <a href="https://wa.me/971545429409?text=Mess%20Calculation" target="_blank" class="btn-wa-help">
             WhatsApp Support
         </a>
@@ -491,7 +515,7 @@
     </div>
 </div>
 
-<!-- Custom Notice Modal -->
+<!-- Custom Navy Blue Alert Modal -->
 <div class="modal-overlay" id="customAlertModal" onclick="closeCustomAlert()">
     <div class="custom-alert-box" onclick="event.stopPropagation()">
         <h4 id="alertTitle">Notice</h4>
@@ -506,30 +530,42 @@
     let currentTab = 'mess';
     let secondTabName = 'Water';
     let pinMode = 'backup';
+    let helpLang = 'en';
     let lastTabTapTime = 0;
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    function updateBodyScrollLock() {
+        const modals = ['nameSetupModal', 'editCatModal', 'pinModal', 'shareModal', 'helpModal', 'customAlertModal'];
+        const isAnyOpen = modals.some(id => document.getElementById(id).style.display === 'flex');
+        document.body.classList.toggle('no-scroll', isAnyOpen);
+    }
 
     function showNotice(msg, title = "Attention") {
         document.getElementById('alertTitle').innerText = title;
         document.getElementById('alertMessage').innerText = msg;
         document.getElementById('customAlertModal').style.display = 'flex';
+        updateBodyScrollLock();
     }
 
     function closeCustomAlert() {
         document.getElementById('customAlertModal').style.display = 'none';
+        updateBodyScrollLock();
     }
 
     function openHelpModal() {
         document.getElementById('helpModal').style.display = 'flex';
+        updateBodyScrollLock();
     }
 
     function closeHelpModal(e) {
         if (!e || e.target.id === 'helpModal') {
             document.getElementById('helpModal').style.display = 'none';
+            updateBodyScrollLock();
         }
     }
 
     function setHelpLang(lang) {
+        helpLang = lang;
         document.getElementById('lang-en').classList.toggle('active', lang === 'en');
         document.getElementById('lang-ml').classList.toggle('active', lang === 'ml');
         document.getElementById('help-en').style.display = lang === 'en' ? 'block' : 'none';
@@ -560,6 +596,7 @@
         const userName = localStorage.getItem('shaz_user_profile_name');
         if (!userName) {
             document.getElementById('nameSetupModal').style.display = 'flex';
+            updateBodyScrollLock();
         }
     }
 
@@ -571,6 +608,7 @@
         }
         localStorage.setItem('shaz_user_profile_name', name);
         document.getElementById('nameSetupModal').style.display = 'none';
+        updateBodyScrollLock();
     }
 
     function handleSecondTabClick() {
@@ -586,12 +624,14 @@
     function openEditCatModal() {
         document.getElementById('customCatInput').value = secondTabName;
         document.getElementById('editCatModal').style.display = 'flex';
+        updateBodyScrollLock();
         setTimeout(() => document.getElementById('customCatInput').focus(), 100);
     }
 
     function closeEditCatModal(e) {
         if (!e || e.target.id === 'editCatModal') {
             document.getElementById('editCatModal').style.display = 'none';
+            updateBodyScrollLock();
         }
     }
 
@@ -840,41 +880,70 @@
         if (!userName) {
             closeHelpModal();
             document.getElementById('nameSetupModal').style.display = 'flex';
+            updateBodyScrollLock();
             return;
         }
         pinMode = mode;
         closeHelpModal();
         document.getElementById('pinInput').value = '';
+        document.getElementById('recoveryNameInput').value = userName;
+        document.getElementById('recoveryNameGroup').style.display = 'none';
+
         if (mode === 'backup') {
-            document.getElementById('pinModalTitle').innerText = 'Cloud Backup';
-            document.getElementById('pinModalDesc').innerText = `User: ${userName}\nCreate a simple PIN (1 or 2 digits) to lock your backup:`;
-            document.getElementById('pinActionBtn').innerText = 'Save Backup';
+            document.getElementById('pinModalTitle').innerText = helpLang === 'ml' ? 'ക്ലൗഡ് ബാക്കപ്പ്' : 'Cloud Backup';
+            document.getElementById('pinModalDesc').innerText = helpLang === 'ml'
+                ? `പേര്: ${userName}
+ബാക്കപ്പ് സുരക്ഷിതമാക്കാൻ ഒരു ചെറിയ PIN (1 അല്ലെങ്കിൽ 2 അക്കം) നൽകുക:`
+                : `User: ${userName}
+Create a simple PIN (1 or 2 digits) to lock your backup:`;
+            document.getElementById('pinActionBtn').innerText = helpLang === 'ml' ? 'സേവ് ചെയ്യുക' : 'Save Backup';
         } else {
-            document.getElementById('pinModalTitle').innerText = 'Cloud Restore';
-            document.getElementById('pinModalDesc').innerText = `Welcome back, ${userName}!\nEnter your PIN to restore data:`;
-            document.getElementById('pinActionBtn').innerText = 'Restore';
+            document.getElementById('pinModalTitle').innerText = helpLang === 'ml' ? 'ക്ലൗഡ് റീസ്റ്റോർ' : 'Cloud Restore';
+            document.getElementById('pinModalDesc').innerText = helpLang === 'ml'
+                ? `പേര്: ${userName}
+ഡാറ്റ തിരികെ ലഭിക്കാൻ നിങ്ങളുടെ PIN നൽകുക:`
+                : `User: ${userName}
+Enter your PIN to restore data:`;
+            document.getElementById('pinActionBtn').innerText = helpLang === 'ml' ? 'റീസ്റ്റോർ' : 'Restore';
         }
         document.getElementById('pinModal').style.display = 'flex';
+        updateBodyScrollLock();
         setTimeout(() => document.getElementById('pinInput').focus(), 100);
     }
 
     function closePinModal(e) {
         if (!e || e.target.id === 'pinModal') {
             document.getElementById('pinModal').style.display = 'none';
+            updateBodyScrollLock();
         }
     }
 
     function executePinAction() {
         const pin = document.getElementById('pinInput').value.trim();
-        const userName = localStorage.getItem('shaz_user_profile_name');
+        const isRecoveryVisible = document.getElementById('recoveryNameGroup').style.display === 'block';
+        let userName = isRecoveryVisible
+            ? document.getElementById('recoveryNameInput').value.trim()
+            : (localStorage.getItem('shaz_user_profile_name') || '').trim();
+
+        if (!userName) {
+            showNotice(
+                helpLang === 'ml' ? "ദയവായി നിങ്ങളുടെ പേര് നൽകുക." : "Please enter your backup name.",
+                helpLang === 'ml' ? "പേര് ആവശ്യമാണ്" : "Name Required"
+            );
+            return;
+        }
 
         if (!pin) {
-            showNotice("Please enter a PIN (1 or 2 digits).", "PIN Required");
+            showNotice(
+                helpLang === 'ml' ? "ദയവായി നിങ്ങളുടെ PIN (1 അല്ലെങ്കിൽ 2 അക്കം) നൽകുക." : "Please enter your PIN (1 or 2 digits).",
+                helpLang === 'ml' ? "PIN ആവശ്യമാണ്" : "PIN Required"
+            );
             return;
         }
 
         const btn = document.getElementById('pinActionBtn');
-        btn.innerText = 'Please wait...';
+        const originalBtnText = btn.innerText;
+        btn.innerText = helpLang === 'ml' ? 'കാത്തിരിക്കുക...' : 'Please wait...';
         btn.disabled = true;
 
         if (pinMode === 'backup') {
@@ -897,17 +966,29 @@
             .then(res => res.json())
             .then(res => {
                 btn.disabled = false;
-                closePinModal();
+                btn.innerText = originalBtnText;
                 if (res.status === 'success') {
-                    showNotice("Your data has been backed up securely to Cloud!", "Backup Successful");
+                    closePinModal();
+                    showNotice(
+                        helpLang === 'ml' ? "നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമായി ക്ലൗഡിൽ സേവ് ചെയ്തു!" : "Your data has been backed up securely to Cloud!",
+                        helpLang === 'ml' ? "ബാക്കപ്പ് വിജയിച്ചു" : "Backup Successful"
+                    );
+                } else if (res.status === 'wrong_pin') {
+                    showNotice(
+                        helpLang === 'ml' ? `'${userName}' എന്ന പേരിലുള്ള ബാക്കപ്പിന് നൽകിയ PIN തെറ്റാണ്! ശരിയായ PIN നൽകുക.` : `Incorrect PIN for '${userName}'! Please enter the correct PIN.`,
+                        helpLang === 'ml' ? "PIN തെറ്റാണ്" : "Incorrect PIN"
+                    );
                 } else {
                     showNotice(res.message || "Backup failed. Please try again.", "Error");
                 }
             })
             .catch(() => {
                 btn.disabled = false;
-                closePinModal();
-                showNotice("Network error. Please check your internet connection.", "Connection Failed");
+                btn.innerText = originalBtnText;
+                showNotice(
+                    helpLang === 'ml' ? "ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക." : "Network error. Please check your internet connection.",
+                    helpLang === 'ml' ? "കണക്ഷൻ തകരാർ" : "Connection Failed"
+                );
             });
 
         } else {
@@ -924,8 +1005,10 @@
             .then(res => res.json())
             .then(res => {
                 btn.disabled = false;
-                closePinModal();
+                btn.innerText = originalBtnText;
+
                 if (res.status === 'success' && res.data) {
+                    localStorage.setItem('shaz_user_profile_name', userName);
                     const d = res.data;
                     localStorage.setItem('shaz_mess_group', d.groupName || '');
                     localStorage.setItem('shaz_second_tab_name', d.secondTabName || 'Water');
@@ -936,26 +1019,54 @@
                     secondTabName = d.secondTabName || 'Water';
                     document.getElementById('second-tab-label').innerText = secondTabName;
                     loadMembers();
-                    showNotice("Your saved groups and member lists have been restored!", "Restore Successful");
+                    closePinModal();
+                    showNotice(
+                        helpLang === 'ml' ? "നിങ്ങളുടെ ഗ്രൂപ്പും മെമ്പർമാരുടെ പേരുകളും വിജയകരമായി തിരികെ ലഭിച്ചു!" : "Your saved groups and member lists have been restored!",
+                        helpLang === 'ml' ? "റീസ്റ്റോർ വിജയിച്ചു" : "Restore Successful"
+                    );
+                } else if (res.status === 'no_user') {
+                    document.getElementById('recoveryNameGroup').style.display = 'block';
+                    document.getElementById('recoveryNameLabel').innerText = helpLang === 'ml' ? 'നേരത്തെ നൽകിയ കൃത്യമായ പേര്:' : 'Exact Previous Name:';
+                    document.getElementById('pinModalDesc').innerText = helpLang === 'ml'
+                        ? `"${userName}" എന്ന പേരിൽ ബാക്കപ്പ് ലഭ്യമല്ല.
+നിങ്ങൾ നേരത്തെ നൽകിയ കൃത്യമായ പേര് താഴെ നൽകി വീണ്ടും ശ്രമിക്കുക:`
+                        : `No backup found for "${userName}".
+Please enter the exact name you used earlier and try again:`;
+                    document.getElementById('recoveryNameInput').focus();
+                } else if (res.status === 'wrong_pin') {
+                    localStorage.setItem('shaz_user_profile_name', userName);
+                    document.getElementById('recoveryNameGroup').style.display = 'none';
+                    document.getElementById('pinModalDesc').innerText = helpLang === 'ml'
+                        ? `പേര് "${userName}" കണ്ടെത്തി! പക്ഷേ നൽകിയ PIN തെറ്റാണ്.
+ശരിയായ PIN നൽകുക:`
+                        : `Backup found for "${userName}", but the PIN is incorrect.
+Please enter the correct PIN:`;
+                    document.getElementById('pinInput').value = '';
+                    document.getElementById('pinInput').focus();
                 } else {
-                    showNotice(res.message || "Invalid PIN or no backup found for your name.", "Restore Failed");
+                    showNotice(res.message || "Restore failed. Please try again.", "Error");
                 }
             })
             .catch(() => {
                 btn.disabled = false;
-                closePinModal();
-                showNotice("Network error. Please check your internet connection.", "Connection Failed");
+                btn.innerText = originalBtnText;
+                showNotice(
+                    helpLang === 'ml' ? "ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക." : "Network error. Please check your internet connection.",
+                    helpLang === 'ml' ? "കണക്ഷൻ തകരാർ" : "Connection Failed"
+                );
             });
         }
     }
 
     function openShareModal() {
         document.getElementById('shareModal').style.display = 'flex';
+        updateBodyScrollLock();
     }
 
     function closeShareModal(e) {
         if (!e || e.target.id === 'shareModal') {
             document.getElementById('shareModal').style.display = 'none';
+            updateBodyScrollLock();
         }
     }
 
